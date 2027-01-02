@@ -3,9 +3,13 @@
 // 如需更换 TapTap 正式详情页直达链接，只需修改下方 TAPTAP_GAME_URL 即可。
 // =========================================================================
 const TAPTAP_GAME_URL = "https://www.taptap.cn/search/%E5%A4%A9%E7%A9%B9%C2%B7%E6%98%9F%E6%B5%B7%E5%BE%81%E7%A8%8B";
+const BASKETBALL_GAME_URL = "https://deft-granita-72f4f9.netlify.app";
 
 document.querySelectorAll(".js-taptap-link").forEach((el) => {
   el.setAttribute("href", TAPTAP_GAME_URL);
+});
+document.querySelectorAll(".js-basketball-link").forEach((el) => {
+  el.setAttribute("href", BASKETBALL_GAME_URL);
 });
 
 // 导航栏滚动样式与移动端菜单
