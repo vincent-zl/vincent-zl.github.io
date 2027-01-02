@@ -9,10 +9,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 背景动态星空画布 -->
+  <!-- 多层动态深空背景：星云光晕 + 科技网格 + 星海流星画布 + 鼠标跟随辉光 -->
+  <div class="bg-nebula" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
   <canvas id="bg-stars" aria-hidden="true"></canvas>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-3" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
 
   <!-- 顶部导航 -->
   <header class="navbar" id="navbar">
@@ -28,9 +32,10 @@
       <nav class="nav-links" id="nav-links" aria-label="主导航">
         <a href="#top">首页</a>
         <a href="#flagship">旗舰作品</a>
+        <a href="#chapters">战区档案</a>
         <a href="#gallery">实机画面</a>
         <a href="#about">关于我们</a>
-        <a href="#roadmap">开发历程</a>
+        <a href="#partners">合作伙伴</a>
         <a href="#contact">联系我们</a>
       </nav>
 
@@ -65,21 +70,35 @@
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg js-taptap-link" href="https://www.taptap.cn/search/%E5%A4%A9%E7%A9%B9%C2%B7%E6%98%9F%E6%B5%B7%E5%BE%81%E7%A8%8B" target="_blank" rel="noopener noreferrer">
-              <span class="btn-icon">▶</span>
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+              </svg>
               前往 TapTap 下载游戏
             </a>
             <a class="btn btn-ghost btn-lg" href="#flagship">了解旗舰作品</a>
           </div>
           <div class="hero-meta">
-            <span>✓ 官方正版入口</span>
-            <span>✓ 持续更新迭代</span>
-            <span>✓ 支持 Windows 桌面端</span>
+            <span>
+              <svg class="mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              官方正版入口
+            </span>
+            <span>
+              <svg class="mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              持续更新迭代
+            </span>
+            <span>
+              <svg class="mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              支持 Windows 桌面端
+            </span>
           </div>
         </div>
 
         <div class="hero-visual reveal">
-          <div class="hero-card">
-            <img src="assets/cover.png" alt="《天穹·星海征程》游戏封面" class="hero-cover" />
+          <div class="hero-card fx-card">
+            <div class="hero-cover-wrap">
+              <img src="assets/cover.png" alt="《天穹·星海征程》游戏封面" class="hero-cover" />
+              <div class="cover-sheen" aria-hidden="true"></div>
+            </div>
             <div class="hero-card-bar">
               <div>
                 <div class="hero-card-label">FLAGSHIP TITLE</div>
@@ -90,27 +109,36 @@
               </a>
             </div>
           </div>
+
+          <div class="float-chip float-chip-a">
+            <span class="fc-dot fc-cyan"></span>
+            <span>双战区已公开</span>
+          </div>
+          <div class="float-chip float-chip-b">
+            <span class="fc-dot fc-gold"></span>
+            <span>TapTap 首发筹备中</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 核心数据条 -->
     <section class="stats-section">
-      <div class="container stats-grid reveal">
+      <div class="container stats-grid fx-card reveal">
         <div class="stat-item">
-          <div class="stat-num">30+</div>
+          <div class="stat-num" data-count="30" data-suffix="+">30+</div>
           <div class="stat-label">原创战役关卡</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">2</div>
+          <div class="stat-num" data-count="2" data-suffix="">2</div>
           <div class="stat-label">大星际主题战区</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">20+</div>
+          <div class="stat-num" data-count="20" data-suffix="+">20+</div>
           <div class="stat-label">特色兵种与异星敌军</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">100%</div>
+          <div class="stat-num" data-count="100" data-suffix="%">100%</div>
           <div class="stat-label">自研引擎与动态配乐</div>
         </div>
       </div>
@@ -129,30 +157,66 @@
         </div>
 
         <div class="feature-grid">
-          <article class="feature-card reveal">
-            <div class="feature-icon">⚔️</div>
+          <article class="feature-card fx-card reveal">
+            <div class="feature-icon">
+              <!-- 自绘双刃战术剑徽 SVG -->
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 30L28 12M28 12H21M28 12V19" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M30 30L12 12M12 12H19M12 12V19" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 25L15 32M32 25L25 32" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="2.5" fill="#fff"/>
+              </svg>
+            </div>
             <h3>爽快即时战术防线</h3>
             <p>采集军费、编组前排与火力梯队，右键即可手动接管精锐战士，配合打击反馈与屏震打造扎实战斗手感。</p>
           </article>
-          <article class="feature-card reveal">
-            <div class="feature-icon">🏜️</div>
+
+          <article class="feature-card fx-card reveal">
+            <div class="feature-icon">
+              <!-- 自绘森林×沙漠双星域徽标 SVG -->
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="20" cy="20" r="12" stroke="#38bdf8" stroke-width="2" opacity="0.8"/>
+                <ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-18 20 20)" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <path d="M13 24L17 14L21 24" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 24L25 17L29 24" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <h3>双战区立体环境</h3>
             <p>从茂密的幽暗森林一路征战至烈日灼烧的赤红沙漠，不同地形与敌军组合带来截然不同的战术考验。</p>
           </article>
-          <article class="feature-card reveal">
-            <div class="feature-icon">🎵</div>
+
+          <article class="feature-card fx-card reveal">
+            <div class="feature-icon">
+              <!-- 自绘动态声波频谱 SVG -->
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="7" y="17" width="4" height="6" rx="2" fill="#38bdf8"/>
+                <rect x="13.5" y="11" width="4" height="18" rx="2" fill="#7dd3fc"/>
+                <rect x="20" y="7" width="4" height="26" rx="2" fill="#fde047"/>
+                <rect x="26.5" y="13" width="4" height="14" rx="2" fill="#38bdf8"/>
+                <rect x="33" y="18" width="2.5" height="4" rx="1.25" fill="#7dd3fc"/>
+              </svg>
+            </div>
             <h3>动态分层原创配乐</h3>
             <p>内置实时合成配乐与角色专属无线电音效，随波次推进与基地血量变化平滑切换情绪层次，沉浸感十足。</p>
           </article>
-          <article class="feature-card reveal">
-            <div class="feature-icon">📖</div>
+
+          <article class="feature-card fx-card reveal">
+            <div class="feature-icon">
+              <!-- 自绘全息档案晶片 SVG -->
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M11 8H25L30 13V32H11V8Z" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M25 8V13H30" stroke="#fde047" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M15 19H25M15 24H25M15 28H21" stroke="#cbd5e1" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="17" cy="14" r="1.8" fill="#fde047"/>
+              </svg>
+            </div>
             <h3>剧情对话与档案收集</h3>
-            <p>每一场战役背后都有鲜活的指挥官与战士故事，通关与部署特色首领即可解锁隐藏档案与背景剧情。</p>
+            <p>每一场战役背后都有鲜活的指挥官与战士故事，推进关卡即可解锁隐藏档案与背景剧情。</p>
           </article>
         </div>
 
         <!-- 下载条幅 -->
-        <div class="download-banner reveal">
+        <div class="download-banner fx-card reveal">
           <div class="download-info">
             <img src="assets/logo.png" alt="游戏图标" class="download-icon" />
             <div>
@@ -172,25 +236,67 @@
       </div>
     </section>
 
+    <!-- 战区档案 -->
+    <section class="section section-alt" id="chapters">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">THEATER DOSSIER</div>
+          <h2 class="section-title">首发战区档案</h2>
+          <p class="section-subtitle">两大风格迥异的星际前线，逐步揭开异星军团入侵的真相。</p>
+        </div>
+
+        <div class="chapter-grid">
+          <article class="chapter-card chapter-forest fx-card reveal">
+            <div class="chapter-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M24 7L12 24H19L10 35H38L29 24H36L24 7Z" fill="rgba(74,222,128,0.18)" stroke="#4ade80" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M24 35V42" stroke="#86efac" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="chapter-tag">CHAPTER 01</div>
+              <h3>第一章 · 幽暗森林</h3>
+              <p>远古密林被异星前锋撕裂。指挥后勤民兵、轻步兵与重型机甲构筑防线，抵御潮水般的异星突袭，守住人类最初的阵地。</p>
+            </div>
+          </article>
+
+          <article class="chapter-card chapter-desert fx-card reveal">
+            <div class="chapter-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="18" r="7" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="2.2"/>
+                <path d="M6 36L16 26L25 34L33 27L42 36H6Z" fill="rgba(251,146,60,0.2)" stroke="#fb923c" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M24 6V8M12 12L14 14M36 12L34 14" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="chapter-tag">CHAPTER 02</div>
+              <h3>第二章 · 赤红沙漠</h3>
+              <p>烈日炙烤着荒芜红岩与连绵沙丘。全新重装火力与多兵种协同登场，在极端环境与巨型机械威压下杀出一条血路。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 实机画面 -->
-    <section class="section section-alt" id="gallery">
+    <section class="section" id="gallery">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-kicker">SCREENSHOTS</div>
           <h2 class="section-title">实机画面预览</h2>
-          <p class="section-subtitle">精选多战区实机战斗截图，点击图片可放大查看细节。</p>
+          <p class="section-subtitle">精选双战区实机战斗截图，点击图片可放大查看细节。</p>
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-card reveal" data-lightbox="assets/cover.png" data-caption="《天穹·星海征程》双战区主题封面">
+          <figure class="gallery-card fx-card reveal" data-lightbox="assets/cover.png" data-caption="《天穹·星海征程》双战区主题封面">
             <img src="assets/cover.png" alt="双战区主题封面" loading="lazy" />
             <figcaption>双战区视觉 · 森林与赤红沙漠</figcaption>
           </figure>
-          <figure class="gallery-card reveal" data-lightbox="assets/shot-forest.jpg" data-caption="第一章 · 幽暗森林防线实机战斗">
+          <figure class="gallery-card fx-card reveal" data-lightbox="assets/shot-forest.jpg" data-caption="第一章 · 幽暗森林防线实机战斗">
             <img src="assets/shot-forest.jpg" alt="幽暗森林防线实机战斗" loading="lazy" />
             <figcaption>第一章 · 幽暗森林防线</figcaption>
           </figure>
-          <figure class="gallery-card reveal" data-lightbox="assets/shot-desert.png" data-caption="第二章 · 赤红沙漠多兵种协同作战">
+          <figure class="gallery-card fx-card reveal" data-lightbox="assets/shot-desert.png" data-caption="第二章 · 赤红沙漠多兵种协同作战">
             <img src="assets/shot-desert.png" alt="赤红沙漠多兵种协同作战" loading="lazy" />
             <figcaption>第二章 · 赤红沙漠协同战</figcaption>
           </figure>
@@ -199,7 +305,7 @@
     </section>
 
     <!-- 关于工作室 -->
-    <section class="section" id="about">
+    <section class="section section-alt" id="about">
       <div class="container about-grid">
         <div class="about-copy reveal">
           <div class="section-kicker">ABOUT US</div>
@@ -210,25 +316,25 @@
             希望带给玩家真正用心、耐玩、充满惊喜的原创作品。
           </p>
           <p>
-            未来，破晓工作室Pro 将持续更新《天穹·星海征程》的新战区、新玩法与首领角色，
+            未来，破晓工作室Pro 将持续打磨《天穹·星海征程》，不断推出新内容与新体验，
             并探索更多极具个人风格的独立游戏项目。
           </p>
         </div>
 
         <div class="values-grid reveal">
-          <div class="value-card">
+          <div class="value-card fx-card">
             <h4>极致手感</h4>
             <p>持续优化受击反馈、弹道精度与动作流畅度，让每一次交火都干脆利落。</p>
           </div>
-          <div class="value-card">
+          <div class="value-card fx-card">
             <h4>原创世界观</h4>
             <p>独立构建幽暗森林与赤红沙漠星域故事线，打造有温度的科幻群像。</p>
           </div>
-          <div class="value-card">
+          <div class="value-card fx-card">
             <h4>持续更新</h4>
             <p>保持高频版本迭代，不断推出全新关卡、异星敌人与战术机制。</p>
           </div>
-          <div class="value-card">
+          <div class="value-card fx-card">
             <h4>倾听玩家</h4>
             <p>每一条评论与反馈都会被认真记录，和玩家一起把游戏打磨得更好。</p>
           </div>
@@ -237,7 +343,7 @@
     </section>
 
     <!-- 开发历程 -->
-    <section class="section section-alt" id="roadmap">
+    <section class="section" id="roadmap">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-kicker">MILESTONES</div>
@@ -248,28 +354,28 @@
         <div class="timeline">
           <div class="timeline-item reveal">
             <div class="timeline-date">2026 Q2</div>
-            <div class="timeline-card">
+            <div class="timeline-card fx-card">
               <h3>立项与第一章上线</h3>
               <p>搭建自研 2.5D 横版战斗框架，完成第一章「幽暗森林」核心兵种与战役关卡。</p>
             </div>
           </div>
           <div class="timeline-item reveal">
             <div class="timeline-date">2026 Q3</div>
-            <div class="timeline-card">
+            <div class="timeline-card fx-card">
               <h3>赤红沙漠与手感重做</h3>
               <p>推出第二章「赤红沙漠」，全面重做受击闪光、击退反馈与动态分层战斗音乐。</p>
             </div>
           </div>
           <div class="timeline-item reveal">
             <div class="timeline-date">2026 Q4</div>
-            <div class="timeline-card">
+            <div class="timeline-card fx-card">
               <h3>正式更名《天穹·星海征程》</h3>
-              <p>全面升级UI界面、多兵种平衡性与剧情体验，打磨森林与赤红沙漠双战区品质。</p>
+              <p>全面升级 UI 界面、多兵种平衡性与剧情体验，打磨森林与赤红沙漠双战区品质。</p>
             </div>
           </div>
           <div class="timeline-item reveal">
             <div class="timeline-date">2027 Q1</div>
-            <div class="timeline-card">
+            <div class="timeline-card fx-card">
               <h3>TapTap 首发包体上传完成</h3>
               <p>完成首发版本合规与打包，正式筹备上线 TapTap，后续新战区内容持续开发中，敬请期待！</p>
             </div>
@@ -278,10 +384,67 @@
       </div>
     </section>
 
-    <!-- 联系我们 -->
-    <section class="section" id="contact">
+    <!-- 战略合作伙伴：友人团队 STRstudio2175 -->
+    <section class="section section-alt" id="partners">
       <div class="container">
-        <div class="contact-card reveal">
+        <div class="section-head reveal">
+          <div class="section-kicker">PARTNERS</div>
+          <h2 class="section-title">合作伙伴</h2>
+          <p class="section-subtitle">携手志同道合的创作伙伴，一起探索更多有趣的数字作品。</p>
+        </div>
+
+        <a class="partner-card fx-card reveal" href="https://mememe2175.com/studio" target="_blank" rel="noopener noreferrer">
+          <div class="partner-top">
+            <div class="partner-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10.5" cy="9.5" r="3.5" stroke="#7dd3fc" stroke-width="1.9"/>
+                <circle cx="18.5" cy="10.5" r="2.8" stroke="#fde047" stroke-width="1.8"/>
+                <path d="M4.5 21.5c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5" stroke="#7dd3fc" stroke-width="1.9" stroke-linecap="round"/>
+                <path d="M16.5 16.5c2.8 0 5.5 1.8 5.5 4.8" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="partner-badge">合作伙伴</span>
+          </div>
+          <h3 class="partner-title">友人团队 STRstudio2175</h3>
+          <p class="partner-desc">访问战略合作友人团队 STRstudio2175 官方网站，探索更多联合创意项目与团队作品。</p>
+          <div class="partner-bottom">
+            <span class="partner-domain">mememe2175.com/studio</span>
+            <span class="partner-btn">友人团队 STRstudio2175 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 常见问答 -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">FAQ</div>
+          <h2 class="section-title">常见问答</h2>
+          <p class="section-subtitle">快速了解关于《天穹·星海征程》与破晓工作室Pro 的常见信息。</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item fx-card reveal" open>
+            <summary>《天穹·星海征程》是免费游玩的吗？</summary>
+            <p>是的，首发版本面向玩家免费开放体验，欢迎前往 TapTap 关注并下载。</p>
+          </details>
+          <details class="faq-item fx-card reveal">
+            <summary>如何确认自己访问的是官方正版网站？</summary>
+            <p>请认准唯一官方网址 <code>vincent-zl.github.io</code>，并可与 B站「编程的破晓乄」及 TapTap 主页相互核验。</p>
+          </details>
+          <details class="faq-item fx-card reveal">
+            <summary>遇到 Bug 或有玩法建议可以去哪里反馈？</summary>
+            <p>你可以直接发送邮件至 <code>3954065238@qq.com</code>，或在 B站「编程的破晓乄」视频评论区留言，每条反馈都会认真查看！</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-card fx-card reveal">
           <div class="contact-copy">
             <div class="section-kicker">CONTACT US</div>
             <h2 class="section-title">联系与合作</h2>
@@ -315,6 +478,7 @@
         <span>© 2027 破晓工作室Pro (Dawnbreak Studio Pro). All Rights Reserved.</span>
       </div>
       <div class="footer-links">
+        <a href="https://mememe2175.com/studio" target="_blank" rel="noopener noreferrer">STRstudio2175</a>
         <a href="https://vincent-zl.github.io/starline-zero-privacy/" target="_blank" rel="noopener noreferrer">隐私政策</a>
         <a href="#contact">联系我们</a>
         <a class="js-taptap-link" href="https://www.taptap.cn/search/%E5%A4%A9%E7%A9%B9%C2%B7%E6%98%9F%E6%B5%B7%E5%BE%81%E7%A8%8B" target="_blank" rel="noopener noreferrer">TapTap 下载</a>
