@@ -231,6 +231,12 @@ body {
   box-shadow: 0 10px 28px rgba(56, 189, 248, 0.3);
 }
 .btn-primary:hover { box-shadow: 0 14px 36px rgba(56, 189, 248, 0.48); }
+.btn-warm {
+  color: #1c0f03;
+  background: linear-gradient(135deg, #fb923c 0%, #fbbf24 55%, #fde047 100%);
+  box-shadow: 0 10px 28px rgba(251, 146, 60, 0.32);
+}
+.btn-warm:hover { box-shadow: 0 14px 36px rgba(251, 146, 60, 0.5); }
 .btn-ghost {
   color: #e2e8f0;
   background: rgba(15, 23, 42, 0.68);
@@ -454,6 +460,125 @@ body {
 .chapter-card h3 { font-size: 20px; margin-bottom: 8px; }
 .chapter-card p { font-size: 14px; color: #cbd5e1; }
 
+/* New Game Showcase: 硬木联赛 */
+.showcase-card {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 34px;
+  align-items: center;
+  padding: 28px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(16, 22, 40, 0.88) 0%, rgba(11, 17, 32, 0.9) 62%, rgba(46, 22, 10, 0.42) 100%);
+  border: 1px solid rgba(251, 146, 60, 0.34);
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.5), 0 0 38px rgba(251, 146, 60, 0.1);
+}
+.showcase-media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  cursor: zoom-in;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+}
+.showcase-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.showcase-media:hover img { transform: scale(1.035); }
+.showcase-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #1c0f03;
+  background: linear-gradient(135deg, #fb923c, #fde047);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+.showcase-body { display: flex; flex-direction: column; gap: 14px; }
+.showcase-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.stag {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.stag-orange {
+  color: #fed7aa;
+  background: rgba(234, 88, 12, 0.22);
+  border-color: rgba(251, 146, 60, 0.5);
+}
+.showcase-title { font-size: clamp(24px, 3vw, 32px); font-weight: 900; color: #fff; line-height: 1.2; }
+.showcase-desc { font-size: 14.5px; color: #cbd5e1; }
+.showcase-desc strong { color: #fde68a; }
+.mini-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.mini-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+.mini-feat-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(251, 146, 60, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mini-feat-icon svg { width: 22px; height: 22px; }
+.mini-feat strong { display: block; font-size: 13px; color: #f8fafc; margin-bottom: 2px; }
+.mini-feat span { display: block; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.controls-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px dashed rgba(251, 146, 60, 0.32);
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.controls-strip kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 4px;
+  border-radius: 5px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #fde68a;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.showcase-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 4px;
+}
+.showcase-note { font-size: 12.5px; color: var(--muted); }
+
 /* Gallery */
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .gallery-card {
@@ -674,7 +799,7 @@ body {
 /* Responsive */
 @media (max-width: 1080px) {
   .nav-links { gap: 16px; }
-  .hero-grid, .about-grid, .contact-card, .chapter-grid { grid-template-columns: 1fr; }
+  .hero-grid, .about-grid, .contact-card, .chapter-grid, .showcase-card { grid-template-columns: 1fr; }
   .feature-grid, .timeline, .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .float-chip { display: none; }
 }
@@ -690,6 +815,6 @@ body {
   .nav-toggle { display: flex; }
   .nav-actions .btn { display: none; }
   .hero { padding: 112px 0 56px; }
-  .feature-grid, .gallery-grid, .timeline, .values-grid, .stats-grid { grid-template-columns: 1fr; }
+  .feature-grid, .gallery-grid, .timeline, .values-grid, .stats-grid, .mini-feat-grid { grid-template-columns: 1fr; }
   .contact-card, .partner-card { padding: 24px; }
 }
